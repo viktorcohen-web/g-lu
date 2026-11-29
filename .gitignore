@@ -1,0 +1,8 @@
+# macOS
+.DS_Store
+
+# Sources brutes du film d'intro (gardées en local, hors du dépôt)
+video/
+
+# Fichiers de passage
+_dev/

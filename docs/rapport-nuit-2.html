@@ -1,0 +1,148 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Rapport de la deuxième nuit</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<style>
+/* Le carnet du matin : deuxième nuit de travail sur « J'ai lu, j'ai pas lu ». */
+:root {
+  --velin: #FBF8F1; --regard: #EDEEE6; --filet: #DCD8D4; --encre: #2A1712; --brun: #625049; --terre: #B5472F; --vert: #3E6B4A;
+  --garamond: "EB Garamond", Garamond, "Times New Roman", serif;
+  --grotesk: "Hanken Grotesk", system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --velin: #1E1512; --regard: #2A211D; --filet: #43362F; --encre: #F3ECE2; --brun: #BFAEA4; --terre: #E07A5F; --vert: #8DBB98; color-scheme: dark; } }
+:root[data-theme="dark"] { --velin: #1E1512; --regard: #2A211D; --filet: #43362F; --encre: #F3ECE2; --brun: #BFAEA4; --terre: #E07A5F; --vert: #8DBB98; color-scheme: dark; }
+body { background: var(--velin); color: var(--encre); font-family: var(--grotesk); }
+.page { max-width: 760px; margin: 0 auto; padding-block: 48px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.eyebrow { margin: 0; font-size: 12px; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; color: var(--brun); }
+h1 { margin: 12px 0 8px; font-family: var(--garamond); font-weight: 400; font-size: clamp(2.4rem, 7vw, 3.8rem); line-height: 1; text-wrap: balance; }
+h1 i { color: var(--terre); }
+.lede { margin: 0 0 32px; font-family: var(--garamond); font-style: italic; font-size: 21px; line-height: 1.4; color: var(--brun); }
+h2 { margin: 48px 0 6px; font-family: var(--garamond); font-weight: 400; font-size: 32px; line-height: 1.1; text-wrap: balance; }
+h2 .n { color: var(--terre); margin-right: 10px; }
+h3 { margin: 26px 0 8px; font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--brun); }
+p, li { font-size: 16px; font-weight: 500; line-height: 1.6; }
+p { margin: 8px 0; }
+b { font-weight: 600; }
+ul { margin: 6px 0; padding-left: 20px; }
+li { margin: 4px 0; }
+li::marker { color: var(--terre); }
+.ask { margin: 28px 0 0; padding: 18px 20px; border-left: 3px solid var(--terre); background: var(--regard); border-radius: 0 8px 8px 0; }
+.ask p { margin: 4px 0; }
+.ask code, code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 14px; background: var(--velin); padding: 1px 6px; border-radius: 4px; border: 1px solid var(--filet); }
+.nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin: 18px 0 8px; }
+.nums div { padding: 14px 16px; border: 1px solid var(--filet); border-radius: 8px; }
+.nums b { display: block; font-family: var(--garamond); font-weight: 400; font-size: 34px; line-height: 1; color: var(--terre); }
+.nums span { display: block; margin-top: 6px; font-size: 13px; color: var(--brun); line-height: 1.35; }
+.pk { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 2px 12px; padding: 14px 0; border-bottom: 1px solid var(--filet); }
+.pk:first-of-type { border-top: 1px solid var(--filet); }
+.pk .c { font-family: var(--garamond); font-size: 24px; color: var(--terre); line-height: 1.1; }
+.pk .t { margin: 0; font-weight: 600; }
+.pk .d { grid-column: 2; margin: 2px 0 0; font-size: 15px; color: var(--brun); }
+.ba { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 14px; }
+.ba td { padding: 8px 10px 8px 0; border-bottom: 1px solid var(--filet); vertical-align: top; line-height: 1.45; }
+.ba td:first-child { color: var(--brun); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--terre) 60%, transparent); width: 58%; }
+.ba td:last-child { font-weight: 600; }
+.wrap { overflow-x: auto; }
+.foot { margin: 40px 0 0; font-size: 14px; color: var(--brun); }
+@media (max-width: 480px) { .pk { grid-template-columns: 40px minmax(0, 1fr); } .ba td:first-child { width: 50%; } }
+.cols { columns: 2 260px; column-gap: 28px; } .cols p { break-inside: avoid; margin: 0 0 10px; } .lang { font-weight: 600; color: var(--terre); }
+</style>
+
+<main class="page">
+  <p class="eyebrow">J’ai lu, j’ai pas lu · nuit du 26 octobre 2026</p>
+  <h1>La deuxième <i>nuit.</i></h1>
+  <p class="lede">Trois chantiers. Rien n’a bougé dans la version dev ni dans la version en ligne : tout attend ton accord.</p>
+
+  <div class="ask">
+    <p><b>Ce que j’attends de toi :</b></p>
+    <p>1. Oui ou non aux corrections de fiches (Antiquité, Moyen Âge, Renaissance).</p>
+    <p>2. Ordre alphabétique ou par notoriété dans la future version en ligne.</p>
+    <p>3. Le reste servira à tes prochaines revues.</p>
+  </div>
+
+  <h2><span class="n">1</span>La future version en ligne</h2>
+  <p>Je l’ai construite et publiée en <b>aperçu privé</b>, à une adresse à part : les trois époques revues, sans aucun outil de travail (ni panneau de revue, ni stickers « promu », ni badge). Elle a sa propre base de données : elle s’ouvre vide, et tu peux y importer ta sauvegarde depuis « Mes données » pour la voir avec tes lectures.</p>
+  <div class="nums">
+    <div><b>0</b><span>lecture perdue sur les 9 époques, testé avec tes vraies données en ligne</span></div>
+    <div><b>490</b><span>clés d’œuvres anciennes reliées automatiquement</span></div>
+    <div><b>142 · 127 · 80</b><span>fiches de base Antiquité · Moyen Âge · Renaissance</span></div>
+  </div>
+  <h3>Ce que le test a révélé, et que j’ai réparé</h3>
+  <ul>
+    <li>Les œuvres des auteurs ajoutés depuis le registre avaient en ligne une clé légèrement différente dès qu’un titre contient « œ » ou « æ » (« On n’est pas des bœufs » d’Allais). Les deux clés sont désormais reliées : ta case cochée suit.</li>
+    <li>Un auteur de la liste de base qui retourne au registre (Athénée, par exemple) reste sur ton étagère si tu l’as lu, comme un auteur ajouté.</li>
+    <li>Les trois parties de Dante que tu avais cochées se reportent sur « La Divine Comédie ».</li>
+  </ul>
+  <h3>À décider avant de basculer</h3>
+  <ul>
+    <li><b>L’ordre dans chaque langue.</b> L’aperçu garde l’ordre alphabétique de la version en ligne ; la dev classe par notoriété. Les deux sont prêts.</li>
+    <li><b>Les six autres époques</b> restent à leurs 100 fiches actuelles (nettoyées) jusqu’à ce que tu les revoies.</li>
+    <li><b>« En revue », pour les lecteurs,</b> parcourt la liste de base de chaque époque : 142 fiches en Antiquité au lieu de 100.</li>
+  </ul>
+
+  <h2><span class="n">2</span>Les fiches vérifiées une à une</h2>
+  <p>J’ai relu les 330 fiches de base des trois époques revues. Corrections prêtes, testées sur une copie, aucune lecture perdue :</p>
+  <h3>Antiquité</h3>
+  <ul>
+    <li><b>Archimède et Ptolémée</b> : des « œuvres » comme « eurêka », « palimpseste d’Archimède » ou deux fois la Tétrabible ; remplacées par leurs vrais traités.</li>
+    <li><b>Solon, Théognis</b> : doublons et une « constitution de Solon » qui n’est pas une œuvre. <b>Proclus</b> : ses vrais titres.</li>
+    <li><b>Han Feizi, Xunzi</b> : leur livre, comme Mozi et Mencius.</li>
+    <li><b>Siècles</b> pour ceux dont on ignore les dates : Homère (VIII<sup>e</sup> s. av. J.-C.), Kalidasa, Quinte-Curce, Valère Maxime, Diogène Laërce, Héliodore, Sextus Empiricus, Vatsyayana.</li>
+  </ul>
+  <h3>Moyen Âge</h3>
+  <ul>
+    <li><b>Dates arrondies à 1300 ou 1400</b> remplacées par les vraies : le Roman de la Rose (1230 et 1275), Machaut, Froissart, Villehardouin (1207), Juan Ruiz (1330), la Célestine (1499), Adam de la Halle, Abélard (le Sic et non était daté de 1200, près de soixante ans après sa mort), Wolfram, Commynes (1524).</li>
+    <li><b>Doublons</b> : Attar (trois titres pour la Conférence des oiseaux), Nezami (trois pour Leïli et Madjnoun), Ibn Tufayl, Ibn Battuta, Kenkō, le Pavillon de l’Ouest ; Au bord de l’eau retiré de Luo Guanzhong (il est à Shi Nai’an).</li>
+    <li><b>Dōgen</b> : sept titres de recueils modernes ramenés au Shôbôgenzô et aux Instructions au cuisinier. <b>Chaucer</b> : le Parlement des oiseaux daté.</li>
+  </ul>
+  <h3>Renaissance</h3>
+  <ul>
+    <li><b>Shakespeare</b> : dates de première édition corrigées (Roméo et Juliette 1597, Hamlet 1603, Jules César 1623 dans le Folio), Henri IV et les Sonnets datés.</li>
+    <li><b>Montaigne</b> : le Journal de voyage était daté de 1580 ; il n’a été publié qu’en 1774. Les Essais : 1580.</li>
+    <li><b>Toute la Pléiade datée</b> : Ronsard, Du Bellay, Louise Labé, Jodelle, Garnier ; et Cervantès, Machiavel, Érasme, Bacon, Spenser, Sidney, Bodin, Sponde, Camões.</li>
+    <li><b>Doublons</b> : Jin Ping Mei, Fuzuli, Montemayor, Inca Garcilaso, Babur, Guru Nanak, Mendes Pinto, Sahagún, Dürer, Léon l’Africain (quatre fois la Description de l’Afrique).</li>
+  </ul>
+
+  <h2><span class="n">3</span>Tes prochaines revues</h2>
+  <p>Même travail que pour la Renaissance, pour aller vite le moment venu. Les absents ont leur fiche prête ; les candidats sont à regarder pendant ta revue (registre compris).</p>
+
+  <h3>XVII<sup>e</sup></h3>
+  <ul>
+    <li><b>Absents, fiches prêtes</b> : la Bible du roi Jacques, Marie de l’Incarnation, les chroniques de Tombouctou (es-Saadi, le Tarikh el-Fettach).</li>
+    <li><b>Groupements possibles</b> : Port-Royal (Arnauld et Nicole, Saint-Cyran, Angélique Arnauld, Lemaistre de Sacy, Hamon) · les libertins (La Mothe Le Vayer, Naudé, Gassendi, Saint-Évremond, Cyrano, Théophile) · les poètes métaphysiques anglais (Donne, Herbert, Marvell, Crashaw, Vaughan, Traherne).</li>
+    <li><b>Doublon</b> : les Lettres portugaises, sous Guilleragues et sous Mariana Alcoforado.</li>
+  </ul>
+
+  <h3>XVIII<sup>e</sup></h3>
+  <ul>
+    <li><b>Absents, fiches prêtes</b> : Émilie du Châtelet ; l’Encyclopédie elle-même, en fiche-œuvre.</li>
+    <li><b>Groupement possible</b> : les orateurs de la Révolution (Mirabeau, Danton, Robespierre, Saint-Just, Desmoulins, Sieyès, Marat, Barnave).</li>
+  </ul>
+  <div class="cols">
+    <p><span class="lang">Français</span> · Sieyès (Qu’est-ce que le tiers état ?), Florian, Delille, Massillon, Jean-Baptiste Rousseau, Gresset, Sedaine, Marmontel, Duclos, Madame Roland, Robert Challe, Regnard.</p>
+    <p><span class="lang">Anglais</span> · Addison et Steele (le Spectator), Sheridan, Mandeville (la Fable des abeilles), Berkeley, Equiano, Phillis Wheatley, Crèvecœur, Lady Mary Wortley Montagu, Cleland, Raspe (Münchhausen), Malthus, Godwin.</p>
+    <p><span class="lang">Allemand</span> · Bürger, Claudius, Gellert, Mendelssohn, Georg Forster, Hebel.</p>
+    <p><span class="lang">Italien, espagnol</span> · Parini, Metastasio · Cadalso (Lettres marocaines), Moratín, Feijoo, Iriarte et Samaniego, Lizardi (le premier roman latino-américain).</p>
+    <p><span class="lang">Ailleurs</span> · Derjavine, Fonvizine, Karamzine · Buson, Bakin, Motoori · Lady Hyegyeong, le Chant de Chunhyang · Hồ Xuân Hương · Mir Taqi Mir, Waris Shah · Krasicki, Bellman, Bocage, Gonzaga.</p>
+  </div>
+
+  <h3>XIX<sup>e</sup></h3>
+  <ul>
+    <li><b>Absents, fiches prêtes</b> : Nguyễn Du (Kiều, le grand classique vietnamien), Lafcadio Hearn, Mommsen (Nobel 1902), Las Cases (le Mémorial de Sainte-Hélène) ; et pour le registre, les Mémoires de Berlioz et le Journal de Delacroix.</li>
+    <li><b>Groupements possibles</b> : le Parnasse (Leconte de Lisle, Heredia, Banville, Sully Prudhomme, Coppée) · le groupe de Médan (Alexis, Céard, Hennique, autour de Zola) · les Hydropathes et le Chat noir (Goudeau, Allais, Cros, Rollinat, Bruant).</li>
+    <li><b>Ce qui frappe</b> : la liste de base actuelle du XIX<sup>e</sup> oublie des noms énormes, restés dans le registre : Anatole France, Rostand, Andersen, Mickiewicz, Tennyson, Thackeray, Dumas fils, Sienkiewicz, Galdós, Eça de Queirós.</li>
+  </ul>
+  <div class="cols">
+    <p><span class="lang">Français</span> · Anatole France, Rostand, Dumas fils, Leconte de Lisle, Heredia, Banville, Sully Prudhomme, Loti, Renard, Mirbeau, Feydeau, Labiche, Courteline, Sainte-Beuve, Renan, Taine, Comtesse de Ségur, Murger, Fromentin, Brillat-Savarin, Béranger, Charles De Coster, Rodenbach, Verhaeren.</p>
+    <p><span class="lang">Anglais</span> · Tennyson, Thackeray, Trollope, Gaskell, Anne Brontë, Wilkie Collins, Stoker, Christina Rossetti, Swinburne, Ruskin, Carlyle, Darwin, FitzGerald · Emerson, Fenimore Cooper, Harriet Beecher Stowe, Frederick Douglass, Louisa May Alcott, Stephen Crane, Kate Chopin.</p>
+    <p><span class="lang">Allemand</span> · Jean Paul, Tieck, Eichendorff, Chamisso (Peter Schlemihl), Storm, Stifter, Grillparzer, Hauptmann, Wedekind, Sacher-Masoch, Spyri, Hegel, Marx.</p>
+    <p><span class="lang">Russe</span> · Krylov, Griboïedov, Ostrovski, Leskov, Saltykov-Chtchédrine, Herzen, Nekrassov, Tiouttchev, Tchernychevski.</p>
+    <p><span class="lang">Espagnol, portugais</span> · Bécquer, Larra, Zorrilla, Galdós, Clarín (la Regenta), Valera, Rosalía de Castro, Martí, Rubén Darío, Sarmiento, Martín Fierro, Rizal · Eça de Queirós, Garrett, Camilo, Cesário Verde, Alencar, Euclides da Cunha.</p>
+    <p><span class="lang">Italien</span> · Belli, Pellico (Mes prisons), Nievo, Carducci, Pascoli, De Roberto, De Amicis, Salgari.</p>
+    <p><span class="lang">Nord et Est</span> · Andersen, Lagerlöf, Hamsun, Kivi, le Kalevala · Mickiewicz, Słowacki, Sienkiewicz, Prus · Petőfi, Madách · Mácha, Němcová · Eminescu, Creangă · Chevtchenko · Multatuli (Max Havelaar).</p>
+    <p><span class="lang">Ailleurs</span> · Shen Fu (Six récits au fil inconstant des jours), Liu E · Ichiyō, Ōgai, Shiki, Issa · Ghalib, Bankim · Sholem Aleichem, Mendele · Mistral.</p>
+  </div>
+
+  <p class="foot">Préparé par Claude pendant la nuit. Les corrections et les ajouts sont dans des paquets en attente ; rien n’est appliqué.</p>
+</main>
+</body></html>

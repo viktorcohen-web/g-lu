@@ -1,0 +1,67 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Chantiers de J’ai lu</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<style>
+/* Une page de carnet : dix chantiers numérotés dans l'ordre où Viktor les a listés, chacun avec un premier pas. */
+:root {
+  --velin: #FBF8F1; --regard: #EDEEE6; --filet: #DCD8D4; --encre: #2A1712; --brun: #625049; --terre: #B5472F;
+  --garamond: "EB Garamond", Garamond, "Times New Roman", serif;
+  --grotesk: "Hanken Grotesk", system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --velin: #1E1512; --regard: #2A211D; --filet: #43362F; --encre: #F3ECE2; --brun: #BFAEA4; --terre: #E07A5F; color-scheme: dark; } }
+:root[data-theme="dark"] { --velin: #1E1512; --regard: #2A211D; --filet: #43362F; --encre: #F3ECE2; --brun: #BFAEA4; --terre: #E07A5F; color-scheme: dark; }
+body { background: var(--velin); color: var(--encre); font-family: var(--grotesk); }
+.page { max-width: 760px; margin: 0 auto; padding-block: 48px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.eyebrow { margin: 0; font-size: 12px; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; color: var(--brun); }
+h1 { margin: 12px 0 8px; font-family: var(--garamond); font-weight: 400; font-size: clamp(2.4rem, 7vw, 3.8rem); line-height: 1; text-wrap: balance; }
+h1 i { color: var(--terre); }
+.lede { margin: 0 0 36px; font-family: var(--garamond); font-style: italic; font-size: 21px; color: var(--brun); }
+ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--filet); }
+li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 4px 12px; padding: 20px 0; border-bottom: 1px solid var(--filet); }
+.n { font-family: var(--garamond); font-size: 30px; line-height: 1; color: var(--terre); font-variant-numeric: tabular-nums; }
+.t { margin: 0; font-family: var(--garamond); font-size: 24px; line-height: 1.2; }
+.s { grid-column: 2; margin: 4px 0 0; font-size: 15px; font-weight: 500; line-height: 1.5; color: var(--brun); }
+.s b { color: var(--encre); font-weight: 600; }
+h2 { margin: 52px 0 16px; font-family: var(--garamond); font-weight: 400; font-size: 32px; }
+.extra .n { font-size: 24px; }
+.done { margin: 0; padding: 0 0 0 20px; display: flex; flex-direction: column; gap: 10px; font-size: 16px; font-weight: 500; line-height: 1.55; }
+.done li { display: list-item; padding: 0; border: 0; }
+.done li::marker { color: var(--terre); }
+.foot { margin: 28px 0 0; font-size: 14px; font-weight: 500; color: var(--brun); }
+@media (max-width: 480px) { li { grid-template-columns: 38px minmax(0, 1fr); } .n { font-size: 26px; } .t { font-size: 21px; } }
+</style>
+
+<main class="page">
+  <p class="eyebrow">J’ai lu, j’ai pas lu · noté le 17 octobre 2026</p>
+  <h1>Les chantiers <i>à venir.</i></h1>
+  <p class="lede">Dans l’ordre où ils sont venus. Il y en a d’autres.</p>
+  <ol>
+    <li><span class="n">1</span><p class="t">Peaufiner la liste des auteurs, des œuvres, etc.</p><p class="s"><b>Premier pas :</b> une passe époque par époque (oublis, titres à franchiser, auteurs en trop), puis les dates des auteurs.</p></li>
+    <li><span class="n">2</span><p class="t">Ajouter un peu d’illustration cool dans l’ensemble.</p><p class="s"><b>Premier pas :</b> choisir une famille d’images (gravures du domaine public, ou dessins faits pour l’app) et trois endroits où elles comptent.</p></li>
+    <li><span class="n">3</span><p class="t">Apprendre à mettre en ligne, avec un login, etc.</p><p class="s"><b>Premier pas :</b> comprendre ce qu’il faut pour sortir l’app d’ici : un hébergeur, une base de données, des comptes.</p></li>
+    <li><span class="n">4</span><p class="t">La fonction sociale, la comparaison avec les autres.</p><p class="s"><b>Premier pas :</b> décider ce qu’on montre (lectures communes, écarts) et ce qui reste privé.</p></li>
+    <li><span class="n">5</span><p class="t">Pouvoir récupérer toutes ses données, et envoyer une requête à son IA pour avoir des analyses.</p><p class="s"><b>Premier pas :</b> un export propre (JSON ou CSV), puis un bouton qui prépare un texte prêt à coller dans son IA.</p></li>
+    <li><span class="n">6</span><p class="t">Ajouter des systèmes de recommandation.</p><p class="s"><b>Premier pas :</b> partir de règles simples (même époque, même langue, livres voisins) avant tout calcul plus savant.</p></li>
+    <li><span class="n">7</span><p class="t">Peaufiner les features au maximum.</p><p class="s"><b>Premier pas :</b> une liste des petites gênes à l’usage, comme les boutons qui bougeaient.</p></li>
+    <li><span class="n">8</span><p class="t">Créer des petits gifs de tutoriel.</p><p class="s"><b>Premier pas :</b> les gestes à montrer : cocher, feuilleter, passer en revue, glisser.</p></li>
+    <li><span class="n">9</span><p class="t">Reprendre les wordings.</p><p class="s"><b>Premier pas :</b> relever tous les textes de l’app sur une seule page, pour les relire d’un trait.</p></li>
+    <li><span class="n">10</span><p class="t">Compléter « Ma carte » avec des choses plus graphiques, des data viz cool.</p><p class="s"><b>Premier pas :</b> lister ce qu’on a envie de voir (par siècle, par langue, lu ou feuilleté) avant de choisir les formes.</p></li>
+    <li><span class="n">11</span><p class="t">Ajouter un mode aléatoire pour la section « En revue ».</p><p class="s"><b>Premier pas :</b> décider du tirage (dans une époque, ou dans toutes à la fois) et garder la même règle : un auteur passé en revue ne revient pas.</p></li>
+    <li><span class="n">12</span><p class="t">Un statut « Lu, et je le regrette ».</p><p class="s"><b>Premier pas :</b> un troisième état à côté de « lu » et « feuilleté », puis une colonne « regrets » dans « Ma carte », et plus tard la comparaison des regrets entre lecteurs.</p></li>
+  </ol>
+
+  <h2>Ce que Claude ajouterait</h2>
+  <ol class="extra">
+    <li><span class="n">A</span><p class="t">Un identifiant fiable pour chaque auteur et chaque œuvre.</p><p class="s">Relier le catalogue à Wikidata. C’est le socle des dates, des illustrations, des recommandations et des comparaisons entre lecteurs.</p></li>
+    <li><span class="n">B</span><p class="t">Le premier lancement.</p><p class="s">Ce que voit quelqu’un qui arrive pour la première fois : sans doute « En revue » sur l’époque de son choix, plutôt qu’une bibliothèque vide.</p></li>
+    <li><span class="n">C</span><p class="t">Ne perdre aucune lecture au passage en ligne.</p><p class="s">Transférer les données déjà saisies ici vers la future version, avec un export et un import.</p></li>
+    <li><span class="n">D</span><p class="t">Une app installable sur le téléphone.</p><p class="s">Une icône sur l’écran d’accueil, l’ouverture hors ligne.</p></li>
+    <li><span class="n">E</span><p class="t">Le cadre, le jour où il y a des comptes.</p><p class="s">Mentions légales, données personnelles, une page « à propos ».</p></li>
+    <li><span class="n">F</span><p class="t">Quelques lecteurs testeurs.</p><p class="s">Cinq ou six personnes et un moyen simple de remonter ce qui coince.</p></li>
+  </ol>
+
+  <p class="foot">Liste de Viktor, premiers pas et ajouts proposés par Claude.</p>
+</main>
+
+</body></html>

@@ -1,0 +1,206 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Making-of de J’ai lu</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<style>
+/* Un journal de bord : une colonne de lecture, l'heure dans la marge, chaque étape dit ce qu'on a fait, pourquoi, et comment. */
+:root {
+  --velin: #FBF8F1; --regard: #EDEEE6; --filet: #DCD8D4; --encre: #2A1712; --brun: #625049; --terre: #B5472F; --ocre: #D9B470;
+  --garamond: "EB Garamond", Garamond, "Times New Roman", serif;
+  --grotesk: "Hanken Grotesk", system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --velin: #1E1512; --regard: #2A211D; --filet: #43362F; --encre: #F3ECE2; --brun: #BFAEA4; --terre: #E07A5F; --ocre: #C9A25E; color-scheme: dark; } }
+:root[data-theme="dark"] { --velin: #1E1512; --regard: #2A211D; --filet: #43362F; --encre: #F3ECE2; --brun: #BFAEA4; --terre: #E07A5F; --ocre: #C9A25E; color-scheme: dark; }
+body { background: var(--velin); color: var(--encre); font-family: var(--grotesk); }
+.page { max-width: 780px; margin: 0 auto; padding-block: 48px 72px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.eyebrow { margin: 0; font-size: 12px; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; color: var(--brun); }
+h1 { margin: 12px 0 10px; font-family: var(--garamond); font-weight: 400; font-size: clamp(2.4rem, 7vw, 3.8rem); line-height: 1; text-wrap: balance; }
+h1 i { color: var(--terre); }
+.lede { margin: 0; font-family: var(--garamond); font-size: 21px; line-height: 1.45; color: var(--brun); max-width: 60ch; }
+.lede i { color: var(--encre); }
+.figs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 32px 0 0; border-top: 1px solid var(--filet); border-bottom: 1px solid var(--filet); }
+.figs div { padding: 16px 12px; display: flex; flex-direction: column; gap: 2px; }
+.figs div + div { border-left: 1px solid var(--filet); }
+.figs b { font-family: var(--garamond); font-weight: 400; font-size: 34px; line-height: 1; font-variant-numeric: tabular-nums; }
+.figs span { font-size: 13px; font-weight: 500; color: var(--brun); }
+h2 { margin: 56px 0 6px; font-family: var(--garamond); font-weight: 400; font-size: 34px; line-height: 1.1; text-wrap: balance; }
+h2 + .when { margin: 0 0 18px; font-size: 14px; font-weight: 500; color: var(--terre); }
+.step { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 0 20px; padding: 18px 0; border-top: 1px solid var(--filet); }
+.step .t { font-size: 13px; font-weight: 500; color: var(--brun); padding-top: 6px; font-variant-numeric: tabular-nums; }
+.step h3 { margin: 0 0 6px; font-family: var(--garamond); font-weight: 500; font-size: 23px; line-height: 1.2; }
+.step p { margin: 0 0 8px; font-size: 16px; line-height: 1.6; max-width: 62ch; }
+.step p:last-child { margin-bottom: 0; }
+.step .k { font-weight: 600; }
+.quote { font-family: var(--garamond); font-style: italic; font-size: 19px; color: var(--terre); }
+.aside { margin: 40px 0 0; padding: 22px 24px; background: var(--regard); border-radius: 6px; }
+.aside h2 { margin: 0 0 10px; font-size: 26px; }
+.aside ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 16px; line-height: 1.55; }
+.aside li::marker { color: var(--terre); }
+.foot { margin: 40px 0 0; font-size: 14px; font-weight: 500; color: var(--brun); max-width: 62ch; line-height: 1.55; }
+@media (max-width: 560px) {
+  .figs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .figs div:nth-child(3) { border-left: 0; }
+  .figs div:nth-child(n+3) { border-top: 1px solid var(--filet); }
+  .step { grid-template-columns: minmax(0, 1fr); }
+  .step .t { padding: 0 0 4px; }
+}
+</style>
+
+<main class="page">
+  <p class="eyebrow">J’ai lu, j’ai pas lu · journal de bord</p>
+  <h1>Making-of, <i>jour un.</i></h1>
+  <p class="lede">Comment une idée simple, <i>cocher ce qu’on a lu, époque par époque</i>, est devenue une vraie petite app en une longue première journée, du 15 octobre à l’aube du 17. Dans l’ordre, avec les raisons des choix et les impasses.</p>
+
+  <div class="figs">
+    <div><b>9</b><span>époques</span></div>
+    <div><b>900</b><span>auteurs de base</span></div>
+    <div><b>3 668</b><span>œuvres</span></div>
+    <div><b>4 478</b><span>auteurs au registre</span></div>
+  </div>
+
+  <h2>I. Le catalogue</h2>
+  <p class="when">15 octobre, du matin à la nuit</p>
+
+  <div class="step"><span class="t">Le principe</span><div>
+    <h3>Neuf époques, cent auteurs chacune.</h3>
+    <p><span class="k">Quoi.</span> De l’Antiquité au XXI<sup>e</sup> siècle, neuf onglets, et dans chacun une liste fermée de cent auteurs, de Sîn-leqi-unninni (l’auteur présumé de Gilgamesh) à Svetlana Alexievitch.</p>
+    <p><span class="k">Pourquoi.</span> Le chiffre rond donne un horizon : on sait où on en est (« 23 sur 100 »), et la liste dit déjà quelque chose, un canon discutable mais assumé.</p>
+    <p><span class="k">Comment.</span> Les listes ont été arrêtées époque par époque. Le français ouvre chaque époque, les autres langues suivent par ordre d’importance, puis l’ordre alphabétique du nom de famille.</p>
+  </div></div>
+
+  <div class="step"><span class="t">Le tri</span><div>
+    <h3>Trier par nom de famille, ce qui est plus dur qu’il n’y paraît.</h3>
+    <p>« Pedro Calderón de la Barca » se range à C, « Joost van den Vondel » à V, « Madame de Sévigné » à S, Murasaki Shikibu à M parce qu’en japonais le nom de famille vient en premier, et les œuvres anonymes (<i>La Chanson de Roland</i>) à leur titre. Il a fallu écrire des règles : les particules, les titres honorifiques, les saints, les noms d’Asie de l’Est, et une liste d’exceptions à la main.</p>
+  </div></div>
+
+  <div class="step"><span class="t">Les œuvres</span><div>
+    <h3>Pour chaque auteur, ses œuvres.</h3>
+    <p><span class="k">Pourquoi.</span> « J’ai lu Balzac » ne veut pas dire grand-chose. On a lu <i>Le Père Goriot</i>, feuilleté <i>La Comédie humaine</i>, jamais ouvert <i>Louis Lambert</i>. L’œuvre est la vraie unité de lecture.</p>
+    <p><span class="k">Comment.</span> Une liste de titres par auteur (24 pour Balzac), contrôlée par un petit script : pas de doublon, pas d’auteur oublié, et l’œuvre emblématique toujours présente. 3 668 titres au total.</p>
+  </div></div>
+
+  <div class="step"><span class="t">Les états</span><div>
+    <h3>Lu, feuilleté, rien.</h3>
+    <p>Trois états seulement, qu’on fait tourner d’un toucher. « Feuilleté » existe parce que c’est la vérité de la plupart des lecteurs, et qu’un outil qui oblige à mentir ne sert à rien. L’auteur suit le meilleur état de ses œuvres : une œuvre lue, et l’auteur est lu.</p>
+  </div></div>
+
+  <div class="step"><span class="t">Le registre</span><div>
+    <h3>Ajouter un auteur, mais seulement depuis une liste.</h3>
+    <p><span class="k">Pourquoi.</span> Si chacun tape librement « Proust », « proust » ou « M. Proust », les comptes et, plus tard, les comparaisons entre lecteurs deviennent impossibles.</p>
+    <p><span class="k">Comment.</span> Un registre de plusieurs milliers d’auteurs supplémentaires, rangés par époque, avec leur langue et une œuvre de référence. On cherche, on choisit, l’auteur rejoint sa liste et compte dans les totaux.</p>
+  </div></div>
+
+  <div class="step"><span class="t">La mémoire</span><div>
+    <h3>Ne rien perdre.</h3>
+    <p>Les lectures sont enregistrées dans le compte de chacun, et gardées aussi dans le navigateur au cas où. Une règle tient depuis le début : aucune action ne doit effacer une lecture sans qu’on l’ait demandé.</p>
+  </div></div>
+
+  <h2>II. La direction artistique</h2>
+  <p class="when">Nuit du 16 au 17 octobre</p>
+
+  <div class="step"><span class="t">23 h 10</span><div>
+    <h3><i>Le Fichier</i>, la première piste.</h3>
+    <p>Un fichier de bibliothèque : fiches cartonnées, tiroirs, un tampon « LU » à l’encre, un « feuilleté » tamponné en bleu. Une planche complète : palette, typo, tampon, composants, écrans ordinateur et téléphone, carte de lecteur.</p>
+    <p class="quote">Ton verdict : un peu sage.</p>
+  </div></div>
+
+  <div class="step"><span class="t">23 h 40</span><div>
+    <h3>Cinq orientations, puis des divergences franches.</h3>
+    <p>Pour sortir de la sagesse : une version de nuit, une version poche, une version marge annotée, une version ciel. Puis des pistes plus radicales.</p>
+    <p class="quote">Aucune ne t’a plu.</p>
+  </div></div>
+
+  <div class="step"><span class="t">Minuit</span><div>
+    <h3>DailyPack, puis la collection Budé.</h3>
+    <p>Tu as proposé d’emprunter la DA de dailypack.gg, puis de la mêler à celle des Budé des Belles Lettres, leurs couvertures sobres et leur texte original en regard de la traduction. Les deux ont nourri la suite sans devenir la direction.</p>
+  </div></div>
+
+  <div class="step"><span class="t">0 h 30</span><div>
+    <h3>Retour à la première, en mieux. La question du fond.</h3>
+    <p>Tu as tranché : la toute première DA était la meilleure. Il fallait lui prendre ce que DailyPack a de bon et sortir du beige. On a essayé trois ambiances, vert, bleu et prune, qui t’ont plu, mais sur un blanc trop éclatant. Puis un papier ancien ocré, beaucoup trop. Puis le bon réglage : du blanc, avec juste une pointe de couleur.</p>
+    <p class="quote">Ivoire, et le bleu de Prusse pour une version complète à part.</p>
+  </div></div>
+
+  <div class="step"><span class="t">1 h 20</span><div>
+    <h3>Ta maquette, et « Une vie de lectures ».</h3>
+    <p>Tu as montré une maquette faite de ton côté : un grand titre, une colonne de liste, un panneau de regard sur la droite. Tu en aimais le layout et la DA. On en a tiré un vrai fichier de direction artistique : vélin, encre brune, terre cuite, une pointe d’ocre ; EB Garamond pour les auteurs et les titres, Hanken Grotesk pour l’interface ; les points pleins, demi-pleins et vides pour lu, feuilleté et rien ; une voix (« Quatre-vingt-douze voix passées en revue »).</p>
+  </div></div>
+
+  <div class="step"><span class="t">1 h 30</span><div>
+    <h3>« Ma carte ».</h3>
+    <p>Une vue d’ensemble de toutes ses lectures, un portrait de lecteur en une phrase, et une image à partager. C’est la page qui donne envie de montrer l’app à quelqu’un.</p>
+  </div></div>
+
+  <div class="step"><span class="t">2 h 30</span><div>
+    <h3>Tes retours de typographe.</h3>
+    <p>Une navigation plus tranquille : un seul signe de sélection, pas de barres de progression partout, le compte au survol, des onglets de même hauteur, un défilement horizontal sur téléphone. Puis les petits corps : des tailles précises pour chaque rôle, le texte secondaire en brun, le gris pâle réservé aux filets, un peu plus de graisse sous 16 pixels.</p>
+    <p>Puis ta planche de composants, ton logo (le « pas » glissé au-dessus de la ligne avec un signe d’insertion, comme une correction d’épreuve) et ton petit symbole.</p>
+  </div></div>
+
+  <h2>III. Dans l’app</h2>
+  <p class="when">17 octobre, de 2 h 40 à 3 h 30</p>
+
+  <div class="step"><span class="t">2 h 40</span><div>
+    <h3>La nouvelle DA appliquée partout.</h3>
+    <p>Toute l’app repeinte : bibliothèque, regard sur un auteur, recherche, ajout, « Ma carte ». Vérifiée sur ordinateur et sur téléphone, avec quelques réparations au passage : « Ma carte » qui passait à la ligne, l’onglet de l’époque active caché hors de l’écran, une double croix dans le champ de recherche.</p>
+  </div></div>
+
+  <div class="step"><span class="t">3 h 00</span><div>
+    <h3>« On ne peut plus rajouter d’auteurs ? »</h3>
+    <p>Le bouton s’était perdu dans le nouveau design. Il est revenu, visible en haut de la liste et en bas de page.</p>
+  </div></div>
+
+  <div class="step"><span class="t">3 h 10</span><div>
+    <h3>Zévaco, les feuilletonistes, et la liste Littérature audio.</h3>
+    <p>Michel Zévaco manquait au registre : on a ajouté les grands du roman-feuilleton. Puis tu as fourni le catalogue de Littérature audio, avec deux consignes : seulement les auteurs littéraires (« pas la peine les Mandela et Chirac »), et seulement ceux qui ont une page Wikipédia.</p>
+    <p><span class="k">Comment.</span> Le PDF n’était qu’une suite d’images : il a fallu les extraire et passer une reconnaissance de caractères, le site refusant la lecture automatique. Puis tri, dédoublonnage, vérification. 136 auteurs ajoutés, plus André Léo, que le filtre avait écartée à tort.</p>
+  </div></div>
+
+  <h2>IV. « En revue »</h2>
+  <p class="when">17 octobre, de 5 h 30 à 6 h</p>
+
+  <div class="step"><span class="t">L’idée</span><div>
+    <h3>Rendre la saisie amusante.</h3>
+    <p>Cocher neuf cents auteurs dans une liste, c’est long. Ton idée : les passer en revue un par un, comme des fiches qu’on tourne. Tu avais un prompt ; tu as voulu d’abord savoir comment je m’y prendrais.</p>
+  </div></div>
+
+  <div class="step"><span class="t">La critique</span><div>
+    <h3>Ce qu’on a changé à ton prompt, et pourquoi.</h3>
+    <p>Le bouton « J’ai lu cet auteur, sans retrouver le titre » est devenu une carte de plus dans la grille, « L’auteur, sans titre précis » : même geste que pour les œuvres, une décision de moins. « Passer pour l’instant » est devenu « Plus tard ». Le bouton principal dit « Pas lu, suivant » tant que rien n’est coché, pour que passer sans rien cocher soit une réponse et pas un oubli. Le feuilleté est gardé (deux touchers). Pas de dates : elles ne sont pas dans les données, et on n’invente rien. Un bilan à la fin, avec trois comptes distincts.</p>
+  </div></div>
+
+  <div class="step"><span class="t">5 h 40</span><div>
+    <h3>La maquette, puis l’onglet.</h3>
+    <p>Trois planches (ordinateur, téléphone, bilan), puis l’implémentation : l’ordre de la bibliothèque, une progression par époque gardée à part des lectures, reprise là où on s’était arrêté, raccourcis clavier, animation de page tournée. Testé sur Balzac et ses 24 œuvres.</p>
+  </div></div>
+
+  <div class="step"><span class="t">5 h 53</span><div>
+    <h3>Les boutons qui bougeaient.</h3>
+    <p class="quote">« On doit le suivre à la souris, c’est chiant. »</p>
+    <p>La carte prenait la hauteur de ses œuvres, donc les boutons sautaient d’un auteur à l’autre. Désormais la carte a une hauteur fixe et défile à l’intérieur ; sur téléphone, les boutons sont collés en bas de l’écran.</p>
+  </div></div>
+
+  <div class="step"><span class="t">6 h 00</span><div>
+    <h3>Le glissement sur téléphone, en deux temps.</h3>
+    <p>À gauche pour « suivant », à droite pour revenir. Première version : le navigateur s’emparait du moindre mouvement vertical, et la fiche bloquait ou la page remontait. Deuxième version : la direction se décide dès les premiers millimètres, en faveur du glissement, et la page se fige pendant le geste.</p>
+  </div></div>
+
+  <div class="step"><span class="t">6 h 17</span><div>
+    <h3>La liste des chantiers.</h3>
+    <p>Dix chantiers pour la suite, de la liste des œuvres à la mise en ligne, et quelques ajouts.</p>
+  </div></div>
+
+  <div class="aside">
+    <h2>Ce que la journée a appris</h2>
+    <ul>
+      <li>Les bonnes directions sont souvent venues de toi : ta maquette a tranché ce que dix pistes n’avaient pas réglé.</li>
+      <li>Le fond compte autant que la couleur d’accent : tout s’est joué entre un blanc trop vif et un papier trop vieux.</li>
+      <li>Les réglages d’usage (un bouton qui ne bouge pas, un geste qui ne rate pas) pèsent plus que les grandes idées dès qu’on s’en sert vraiment.</li>
+      <li>Une règle a tenu du début à la fin : on n’invente pas de données, et on n’efface jamais une lecture.</li>
+    </ul>
+  </div>
+
+  <p class="foot">Les heures de la nuit du 16 au 17 viennent de l’historique des publications. La première partie, le 15 octobre, est reconstituée à partir des fichiers du projet : l’ordre des étapes est sûr, pas toujours le détail des échanges.</p>
+</main>
+
+</body></html>

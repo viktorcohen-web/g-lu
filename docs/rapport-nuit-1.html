@@ -1,0 +1,123 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Rapport de nuit</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<style>
+/* Le carnet du matin : ce qui a tourné cette nuit sur « J'ai lu, j'ai pas lu », et les décisions qui attendent Viktor. */
+:root {
+  --velin: #FBF8F1; --regard: #EDEEE6; --filet: #DCD8D4; --encre: #2A1712; --brun: #625049; --terre: #B5472F; --vert: #3E6B4A;
+  --garamond: "EB Garamond", Garamond, "Times New Roman", serif;
+  --grotesk: "Hanken Grotesk", system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --velin: #1E1512; --regard: #2A211D; --filet: #43362F; --encre: #F3ECE2; --brun: #BFAEA4; --terre: #E07A5F; --vert: #8DBB98; color-scheme: dark; } }
+:root[data-theme="dark"] { --velin: #1E1512; --regard: #2A211D; --filet: #43362F; --encre: #F3ECE2; --brun: #BFAEA4; --terre: #E07A5F; --vert: #8DBB98; color-scheme: dark; }
+body { background: var(--velin); color: var(--encre); font-family: var(--grotesk); }
+.page { max-width: 760px; margin: 0 auto; padding-block: 48px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.eyebrow { margin: 0; font-size: 12px; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; color: var(--brun); }
+h1 { margin: 12px 0 8px; font-family: var(--garamond); font-weight: 400; font-size: clamp(2.4rem, 7vw, 3.8rem); line-height: 1; text-wrap: balance; }
+h1 i { color: var(--terre); }
+.lede { margin: 0 0 32px; font-family: var(--garamond); font-style: italic; font-size: 21px; line-height: 1.4; color: var(--brun); }
+h2 { margin: 48px 0 6px; font-family: var(--garamond); font-weight: 400; font-size: 32px; line-height: 1.1; text-wrap: balance; }
+h2 .n { color: var(--terre); margin-right: 10px; }
+h3 { margin: 26px 0 8px; font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--brun); }
+p, li { font-size: 16px; font-weight: 500; line-height: 1.6; }
+p { margin: 8px 0; }
+b { font-weight: 600; }
+ul { margin: 6px 0; padding-left: 20px; }
+li { margin: 4px 0; }
+li::marker { color: var(--terre); }
+.ask { margin: 28px 0 0; padding: 18px 20px; border-left: 3px solid var(--terre); background: var(--regard); border-radius: 0 8px 8px 0; }
+.ask p { margin: 4px 0; }
+.ask code, code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 14px; background: var(--velin); padding: 1px 6px; border-radius: 4px; border: 1px solid var(--filet); }
+.nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin: 18px 0 8px; }
+.nums div { padding: 14px 16px; border: 1px solid var(--filet); border-radius: 8px; }
+.nums b { display: block; font-family: var(--garamond); font-weight: 400; font-size: 34px; line-height: 1; color: var(--terre); }
+.nums span { display: block; margin-top: 6px; font-size: 13px; color: var(--brun); line-height: 1.35; }
+.pk { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 2px 12px; padding: 14px 0; border-bottom: 1px solid var(--filet); }
+.pk:first-of-type { border-top: 1px solid var(--filet); }
+.pk .c { font-family: var(--garamond); font-size: 24px; color: var(--terre); line-height: 1.1; }
+.pk .t { margin: 0; font-weight: 600; }
+.pk .d { grid-column: 2; margin: 2px 0 0; font-size: 15px; color: var(--brun); }
+.ba { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 14px; }
+.ba td { padding: 8px 10px 8px 0; border-bottom: 1px solid var(--filet); vertical-align: top; line-height: 1.45; }
+.ba td:first-child { color: var(--brun); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--terre) 60%, transparent); width: 58%; }
+.ba td:last-child { font-weight: 600; }
+.wrap { overflow-x: auto; }
+.foot { margin: 40px 0 0; font-size: 14px; color: var(--brun); }
+@media (max-width: 480px) { .pk { grid-template-columns: 40px minmax(0, 1fr); } .ba td:first-child { width: 50%; } }
+</style>
+
+<main class="page">
+  <p class="eyebrow">J’ai lu, j’ai pas lu · nuit du 25 octobre 2026</p>
+  <h1>Pendant que <i>tu dormais.</i></h1>
+  <p class="lede">Trois chantiers ont tourné. Rien n’est en ligne : tout est prêt, et attend ton accord.</p>
+
+  <div class="ask">
+    <p><b>Ce que j’attends de toi, en une réponse :</b></p>
+    <p>1. Quels paquets appliquer pour l’Antiquité et le Moyen Âge (par exemple « tout sauf le Coran »).</p>
+    <p>2. Oui ou non au nettoyage automatique de toutes les époques.</p>
+    <p>Le reste (Renaissance, XVII<sup>e</sup>) servira pour ta prochaine revue.</p>
+  </div>
+
+  <h2><span class="n">1</span>Antiquité et Moyen Âge : les paquets prêts</h2>
+  <p>Chaque fiche est rédigée (langue, œuvres, dates, groupement). Une fois validé, c’est en ligne en deux minutes, et tes lectures sont conservées.</p>
+
+  <h3>Antiquité</h3>
+  <div class="pk"><span class="c">A0</span><p class="t">Corrections de fiches</p><p class="d">Le Satiricon daté de l’an 1, une œuvre de Vitruve intitulée « Vitruve », dates de vie impossibles (Manilius mort avant sa naissance…).</p></div>
+  <div class="pk"><span class="c">A1</span><p class="t">Absents majeurs → liste de base</p><p class="d">La Mishna et le Talmud · le Corpus hermétique · l’Anthologie grecque (groupement qui absorbe ses poètes) · les apocryphes et textes gnostiques · le Sutra du Lotus · le Shujing et le Shanhaijing · les Pères grecs complétés (Athanase, Irénée, Justin, Ignace, la Didachè, les Apophtegmes).</p></div>
+  <div class="pk"><span class="c">A2</span><p class="t">Absents secondaires → registre</p><p class="d">Le Physiologus, les Hymnes orphiques, le Code de Hammurabi, l’Hymne à Aton, les manuscrits de la mer Morte.</p></div>
+  <div class="pk"><span class="c">A3</span><p class="t">Du registre vers la liste de base</p><p class="d">Yijing, Shijing, Mozi, Xunzi, Han Feizi · Patanjali, Pañchatantra, Dhammapada · Avesta, Tirukkural, Ptahhotep, Sinouhé, Enheduanna · la Bibliothèque d’Apollodore.</p></div>
+  <div class="pk"><span class="c">A4</span><p class="t">Tes « je ne connais pas » majeurs</p><p class="d">Kalidasa, Qu Yuan, Sima Qian, Tao Yuanming.</p></div>
+  <p><b>Effet :</b> la liste de base passe de 117 à 142 fiches.</p>
+
+  <h3>Moyen Âge</h3>
+  <div class="pk"><span class="c">M0</span><p class="t">Corrections de fiches</p><p class="d">La Somme contre les gentils datée de 1200 (Thomas d’Aquin avait… moins de zéro an), Averroès idem, Marie de France « 1101–1300 », Murasaki « 970–1100 », Jaufre Rudel « 1000–1148 ».</p></div>
+  <div class="pk"><span class="c">M1</span><p class="t">Absents majeurs → liste de base</p><p class="d">Le Coran et la Sîra · le Kojiki · l’Épopée de Soundiata · le Roman d’Antar · Al-Hallaj · Shankara et la Bhagavata Purana · Huineng et Lin-tsi · le Jeu d’Adam · les Quatre Fils Aymon.</p></div>
+  <div class="pk"><span class="c">M2</span><p class="t">Absents secondaires → registre</p><p class="d">Jean Damascène, Photios, René d’Anjou, Wyclif, Sima Guang, le Konjaku monogatari.</p></div>
+  <div class="pk"><span class="c">M3</span><p class="t">Du registre vers la liste de base</p><p class="d">37 noms : Wang Wei, Bai Juyi, Su Shi, Li Qingzhao, le Pavillon de l’Ouest · Chōmei, Contes d’Ise, Man’yōshū, Kokinshū, Zeami · Mu’allaqât, Mutanabbi, Abu Nuwas, Jahiz, Kalila et Dimna, Ibn Tufayl, Ibn Hazm, Ghazali, Ibn Arabi · la Razzia des vaches de Cooley, Juan Ruiz, Manrique, Langland, Everyman, Saxo, Éginhard, Isidore, Procope, Anne Comnène, Cavalcanti, le Dit d’Igor, les Fioretti, la Mort le roi Artu, le Roman de Troie · Kabir, le Gita Govinda.</p></div>
+  <p><b>Effet :</b> la liste de base passe de 78 à 127 fiches. Tu peux écarter un nom précis (le Coran, par exemple) sans toucher au reste du paquet.</p>
+
+  <h2><span class="n">2</span>Le nettoyage de toutes les époques</h2>
+  <p>J’ai écrit un audit qui passe sur les neuf époques, et un nettoyage qui en applique les règles sûres. Il ne touche jamais aux œuvres qu’on a revues à la main, et garde l’identifiant de chaque œuvre : aucune case cochée ne se perd.</p>
+  <div class="nums">
+    <div><b>1 128</b><span>titres de catalogue raccourcis</span></div>
+    <div><b>288</b><span>titres en double fusionnés</span></div>
+    <div><b>139</b><span>« œuvres » parasites retirées</span></div>
+    <div><b>7</b><span>auteurs en double fusionnés</span></div>
+    <div><b>37</b><span>dates aberrantes corrigées ou retirées</span></div>
+  </div>
+  <h3>Quelques exemples</h3>
+  <div class="wrap"><table class="ba">
+    <tr><td>Retour à l’anormale, roman, traduit de l’allemand par Yves Jambert</td><td>Retour à l’anormale</td></tr>
+    <tr><td>Menzicoff, ou les Exilés, tragédie représentée devant Leurs Majestés sur le théâtre de Fontainebleau…</td><td>Menzicoff</td></tr>
+    <tr><td>Les Jeunes Industriels, ou Découvertes, expériences, conversations et voyages de Henri et Lucie</td><td>Les Jeunes Industriels</td></tr>
+    <tr><td>Combats. 3<sup>e</sup> édition</td><td>Combats</td></tr>
+    <tr><td>« Épopée anonyme », « Conte anonyme », « Roman anonyme »</td><td>retirés : la fiche devient une fiche-œuvre</td></tr>
+    <tr><td>Don Juan (Byron) daté de 1900 · Mahagonny (Brecht) de 2000 · Chansons madécasses de 1926</td><td>1819 · 1930 · 1787</td></tr>
+    <tr><td>Madeleine de Scudéry et « Madame de Scudéry » · Senancour en deux fiches · Lev et Léon Chestov</td><td>une seule fiche chacun</td></tr>
+  </table></div>
+  <p><b>La bonne nouvelle :</b> les listes de base des sept époques restantes sont presque propres. L’essentiel du bruit vient du registre (titres de la BnF). Les publications posthumes (Lucien Leuwen en 1894, Paris au XX<sup>e</sup> siècle en 1994) sont justes : la règle de l’app est la date de première publication.</p>
+  <p><b>Ce qui reste imparfait :</b> 516 titres très longs sont seulement coupés à 90 signes avec « … » (surtout des opuscules du XVII<sup>e</sup> et du XVIII<sup>e</sup> dans le registre). Les vrais titres courts viendront avec tes revues.</p>
+
+  <h2><span class="n">3</span>Renaissance et XVII<sup>e</sup> : le canon</h2>
+  <p>Ces deux époques sont remarquablement complètes : l’Europe, mais aussi les Amériques (Popol Vuh, Sahagún, Inca Garcilaso), la Chine, l’Inde, l’Empire ottoman et la Corée. Seuls six vrais absents.</p>
+  <h3>Absents de l’app, fiches prêtes</h3>
+  <ul>
+    <li><b>Renaissance :</b> Nebrija (la première grammaire d’une langue moderne, 1492), Cranmer (le Livre de la prière commune).</li>
+    <li><b>XVII<sup>e</sup> :</b> la Bible du roi Jacques (1611), Marie de l’Incarnation, les chroniques de Tombouctou (es-Saadi et le Tarikh el-Fettach).</li>
+  </ul>
+  <h3>À regarder pendant ta revue : du registre vers la liste de base</h3>
+  <ul>
+    <li><b>Renaissance :</b> Gil Vicente, Fray Luis de León, Montemayor (la Diane), Ercilla (l’Araucana), Inca Garcilaso, Sahagún, Mendes Pinto (la Pérégrination) · le Jin Ping Mei, le Pavillon aux pivoines · Babur, Fuzuli, Mirabai, Sur Das, Guru Nanak · Marulić, Rej, Balassi · Léon l’Africain, Théodore de Bèze, Jean Lemaire de Belges.</li>
+    <li><b>XVII<sup>e</sup> :</b> Vaugelas, Quinault, Thomas Corneille, Racan · Massinger, Dekker, Vaughan, Crashaw, Anne Bradstreet, Wycherley, Etherege · Moreto, Rojas Zorrilla · Opitz, Gerhardt · Hooft, Bredero · Li Yu, Feng Menglong, l’Éventail aux fleurs de pêcher, Zhang Dai · Avvakoum, Evliya Çelebi, António Vieira, Tukaram, Zara Yaqob · le Rêve des neuf nuages et Hong Gildong (Corée).</li>
+  </ul>
+  <h3>Deux anomalies repérées au passage</h3>
+  <ul>
+    <li>Gabrielle de Coignard a pour langue « Thomas Campion » : une erreur de colonne, à corriger.</li>
+    <li>Les Lettres portugaises existent deux fois : sous Guilleragues (liste de base) et sous Mariana Alcoforado (registre). Je propose de garder Guilleragues seul.</li>
+  </ul>
+
+  <p class="foot">Préparé par Claude pendant la nuit. Rien n’a été publié ; la version dev en ligne est celle d’hier soir.</p>
+</main>
+
+</body></html>

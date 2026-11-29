@@ -1,0 +1,107 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>J'ai lu, vu, maté</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=VT323&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Big+Shoulders+Display:wght@800&family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@500&display=swap">
+<style>
+/* La page mère du journal culturel : quatre fiches, chacune dans la DA de son site (le fichier de bibliothèque, la salle obscure, l'écran cathodique, le dos de pochette). */
+:root {
+  --bg: #F4F1EA; --fg: #2A1712; --muted: #6B5E57; --line: #DCD6CC;
+  --lu-bg: #FBF8F1; --lu-fg: #2A1712; --lu-acc: #B5472F; --lu-mut: #625049; --lu-line: #DCD8D4;
+  --vu-bg: #0E1014; --vu-fg: #ECE8DF; --vu-acc: #E8A43C; --vu-mut: #969CA6;
+  --mt-bg: #0B0C11; --mt-fg: #EDEEF2; --mt-acc: #FFD83A; --mt-mut: #9499A6;
+  --ec-bg: #EDEEF2; --ec-fg: #12131A; --ec-acc: #2433B8; --ec-mut: #555A6B; --ec-line: #C8CBD6;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #16110F; --fg: #F3ECE2; --muted: #BFAEA4; --line: #3A302B; color-scheme: dark; } }
+:root[data-theme="dark"] { --bg: #16110F; --fg: #F3ECE2; --muted: #BFAEA4; --line: #3A302B; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: "Hanken Grotesk", system-ui, sans-serif; }
+.page { max-width: 1280px; margin: 0 auto; padding-block: 56px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.logo { margin: 0; font-family: "EB Garamond", Garamond, serif; font-weight: 400; font-size: clamp(2.6rem, 7vw, 4.6rem); line-height: 1.05; text-wrap: balance; }
+.lede { margin: 14px 0 40px; max-width: 60ch; font-family: "EB Garamond", Garamond, serif; font-style: italic; font-size: 21px; line-height: 1.45; color: var(--muted); }
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+@media (max-width: 1180px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+.card { position: relative; display: flex; flex-direction: column; min-height: 420px; padding: 28px 26px 24px; border-radius: 12px; text-decoration: none; overflow: hidden; transition: transform .18s ease, box-shadow .18s ease; }
+.card:hover, .card:focus-visible { transform: translateY(-3px); box-shadow: 0 22px 44px -26px rgba(0, 0, 0, .55); outline: none; }
+.card:focus-visible { box-shadow: 0 0 0 3px var(--fg); }
+.kicker { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; }
+.name { margin: 18px 0 0; line-height: 1.02; }
+.what { margin: 14px 0 0; font-size: 15px; line-height: 1.55; }
+.facts { margin: auto 0 0; padding: 18px 0 0; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; }
+.go { margin-top: 18px; display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; }
+/* Livres : le fichier de bibliothèque */
+.lu { background: var(--lu-bg); color: var(--lu-fg); box-shadow: 0 0 0 1px var(--lu-line); }
+.lu .kicker { color: var(--lu-mut); }
+.lu .name { font-family: "EB Garamond", Garamond, serif; font-weight: 400; font-size: 42px; }
+.lu .name i { color: var(--lu-acc); }
+.lu .what, .lu .facts { color: var(--lu-mut); }
+.lu .go { color: var(--lu-acc); }
+.lu::after { content: "LU"; position: absolute; right: 22px; top: 22px; padding: 4px 10px; border: 2px solid var(--lu-acc); color: var(--lu-acc); font-family: "IBM Plex Mono", monospace; font-size: 14px; font-weight: 500; letter-spacing: .14em; transform: rotate(-7deg); opacity: .85; }
+/* Cinéma : la salle obscure */
+.vu { background: var(--vu-bg); color: var(--vu-fg); }
+.vu .kicker { color: var(--vu-mut); font-family: "IBM Plex Mono", monospace; letter-spacing: .18em; }
+.vu .name { font-family: "Bodoni Moda", Didot, serif; font-weight: 400; font-size: 42px; }
+.vu .name i { color: var(--vu-acc); }
+.vu .what, .vu .facts { color: var(--vu-mut); }
+.vu .go { color: var(--vu-acc); }
+.vu::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 10px; background: repeating-linear-gradient(90deg, transparent 0 14px, rgba(232, 164, 60, .35) 14px 22px); }
+/* Séries : l'écran cathodique */
+.mt { background: var(--mt-bg); color: var(--mt-fg); }
+.mt .kicker { color: var(--mt-mut); font-family: "IBM Plex Mono", monospace; }
+.mt .name { font-family: "VT323", ui-monospace, monospace; font-weight: 400; font-size: 42px; color: var(--mt-acc); letter-spacing: .02em; }
+.mt .what, .mt .facts { color: var(--mt-mut); }
+.mt .go { color: var(--mt-acc); font-family: "IBM Plex Mono", monospace; }
+.mt::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(255, 255, 255, .035) 0 1px, transparent 1px 3px); }
+/* Musique : le dos de pochette, et le disque qui dépasse */
+.ec { background: var(--ec-bg); color: var(--ec-fg); box-shadow: 0 0 0 1px var(--ec-line); }
+.ec .kicker { color: var(--ec-mut); font-family: "DM Mono", monospace; letter-spacing: .18em; }
+.ec .name { font-family: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif; font-weight: 800; font-size: 40px; text-transform: uppercase; line-height: .95; }
+.ec .name i { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; text-transform: none; color: var(--ec-acc); }
+.ec .what, .ec .facts { color: var(--ec-mut); }
+.ec .go { color: var(--ec-acc); }
+.ec > * { position: relative; }
+.ec::before { content: ""; position: absolute; right: -70px; top: -70px; width: 170px; height: 170px; border-radius: 50%;
+  background: radial-gradient(circle, var(--ec-bg) 0 5%, var(--ec-acc) 6% 26%, #12131A 27%), #12131A;
+  -webkit-mask: repeating-radial-gradient(circle, #000 0 2px, rgba(0, 0, 0, .82) 2px 4px); mask: repeating-radial-gradient(circle, #000 0 2px, rgba(0, 0, 0, .82) 2px 4px); }
+.foot { margin: 36px 0 0; font-size: 14px; color: var(--muted); max-width: 70ch; line-height: 1.55; }
+</style>
+
+<main class="page">
+  <h1 class="logo">j’ai lu, vu, maté, écouté.</h1>
+  <p class="lede">Un journal de tout ce qui nous a traversés : les livres, les films, les séries, la musique. Quatre fichiers pour cocher ce qu’on a fait, et voir ce qui reste.</p>
+
+  <div class="grid">
+    <a class="card lu" href="lu/index.html" target="_blank" rel="noopener">
+      <p class="kicker">Livres</p>
+      <h2 class="name">J’ai lu, <i>j’ai pas lu</i></h2>
+      <p class="what">De Gilgamesh à Houellebecq, neuf époques de littérature. On coche les auteurs et les œuvres, lus ou feuilletés.</p>
+      <p class="facts"><span>9 époques</span><span>Antiquité → XXI<sup>e</sup> siècle</span><span>un registre de plus de 5 000 écrivains</span></p>
+      <span class="go">Ouvrir la bibliothèque →</span>
+    </a>
+    <a class="card vu" href="vu/index.html" target="_blank" rel="noopener">
+      <p class="kicker">Cinéma</p>
+      <h2 class="name">J’ai vu, <i>j’ai pas vu</i></h2>
+      <p class="what">Les cinéastes qui comptent, époque par époque et pays par pays, avec leurs filmographies. Vu, ou pas encore.</p>
+      <p class="facts"><span>Réalisateurs incontournables</span><span>Longs métrages, courts et divers</span></p>
+      <span class="go">Entrer dans la salle →</span>
+    </a>
+    <a class="card mt" href="mate/index.html" target="_blank" rel="noopener">
+      <p class="kicker">Séries</p>
+      <h2 class="name">J’ai maté, j’ai pas maté</h2>
+      <p class="what">Des « antiques » (Doctor Who, Star Trek) aux décennies récentes : les séries iconiques de chaque époque, rangées par pays.</p>
+      <p class="facts"><span>100 séries par époque</span><span>Classées par pays</span></p>
+      <span class="go">Allumer la télé →</span>
+    </a>
+    <a class="card ec" href="ecoute/index.html" target="_blank" rel="noopener">
+      <p class="kicker">Musique</p>
+      <h2 class="name">J’ai écouté, <i>j’ai pas écouté</i></h2>
+      <p class="what">Du classique aux années 2020 : les musiciens incontournables de chaque époque, rangés par pays, avec leurs albums et leurs œuvres.</p>
+      <p class="facts"><span>10 époques</span><span>Une centaine de musiciens par décennie</span><span>plus de 4 600 disques</span></p>
+      <span class="go">Poser le disque →</span>
+    </a>
+  </div>
+
+  <p class="foot">Chaque site s’ouvre dans un nouvel onglet et garde ses propres données. Un jour, les quatre ne feront qu’un seul journal.</p>
+</main>
+
+</body></html>

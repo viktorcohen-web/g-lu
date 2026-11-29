@@ -1,7 +1,17 @@
 # G lu, G pas lu — dossier de travail
 
-Copie locale du journal culturel au 29 novembre 2026 : la page mère et ses quatre sites,
-récupérés depuis les versions publiées sur Claude.
+Le journal culturel : la page mère et ses quatre sites. Ce dossier est la version de référence.
+Il est rangé sur le Mac dans Bureau › Claude Remote › G lu, et relié à GitHub.
+
+## En ligne
+
+- **Site** : https://viktorcohen-web.github.io/g-lu/ (GitHub Pages, publié depuis la branche `main`)
+- **Dépôt** : https://github.com/viktorcohen-web/g-lu (public)
+- **Feuille de route** : https://claude.ai/artifact/GS1UqxpKeyBdHTyhupqW9G (artefact Claude, privé)
+
+Pour publier une modification : commit, puis push sur `main`. Le site se met à jour en une à deux minutes.
+L'outil `gh` (GitHub en ligne de commande) est installé dans `~/.local/bin`.
+Les commits utilisent l'adresse noreply GitHub du compte, jamais l'e-mail perso.
 
 ## Structure
 
@@ -28,7 +38,7 @@ et la page mère ouvre les sites par des liens relatifs (`lu/index.html`…). Ce
 - `dev` : la version dev de J'ai lu (époques revues, outils de travail), dans `lu/index.html`.
   On passe de l'une à l'autre avec `git switch main` / `git switch dev`.
 
-## Versions en ligne (artefacts Claude)
+## Anciennes versions (artefacts Claude, avant GitHub)
 
 | Site | Lien |
 |---|---|
@@ -47,7 +57,8 @@ elles pointent vers les dossiers voisins.
 
 - **Vidéo d'intro de J'ai lu** : `assets/intro.mp4` / `assets/intro.webm`, identiques aux fichiers
   de `video/` (le webm est identique à celui en ligne ; le mp4 est un encodage voisin).
-- **Données cochées** : en local, chaque navigateur garde ses coches à part de la version en ligne.
+- **Données cochées** : chaque adresse (artefact Claude, github.io, fichier local) garde ses propres coches.
+  Pour les rapatrier sur github.io : exporter depuis l'ancienne version, puis importer.
   Les branches `main` et `dev` de J'ai lu utilisent les mêmes clés (`jailu:…`), donc elles partagent les mêmes coches.
 - **Pochettes (J'ai écouté)** : elles sont chargées depuis le Cover Art Archive, il faut une connexion.
 - **Planches DA** : les fichiers `.dc.html` sont les sources du canevas Design. Ils ne s'affichent

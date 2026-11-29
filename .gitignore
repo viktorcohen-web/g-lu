@@ -6,3 +6,4 @@ video/
 
 # Fichiers de passage
 _dev/
+.claude/
